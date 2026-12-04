@@ -36,6 +36,17 @@ function App() {
     window.setTimeout(() => setCopied(false), 1600)
   }
 
+  const downloadPrescription = async () => {
+    const response = await fetch(prescriptionPdf)
+    const pdfBlob = await response.blob()
+    const downloadUrl = URL.createObjectURL(pdfBlob)
+    const link = document.createElement('a')
+    link.href = downloadUrl
+    link.download = 'F6EBY9-FULL.pdf'
+    link.click()
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000)
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -58,7 +69,7 @@ function App() {
           </button>
           <div className="header-actions">
             <button className="outline-button" onClick={() => setDetailsOpen(true)}><Icon name="eye" size={19} /> Ver detalhes</button>
-            <a className="download-primary" href={prescriptionPdf} download="F6EBY9-FULL.pdf"><Icon name="download" size={19} /> Baixar receita</a>
+            <a className="download-primary" href={prescriptionPdf} onClick={(event) => { event.preventDefault(); void downloadPrescription() }}><Icon name="download" size={19} /> Baixar receita</a>
           </div>
         </section>
 
@@ -97,7 +108,7 @@ function App() {
               </div>
             </div>
 
-            <a className="download-full" href={prescriptionPdf} download="F6EBY9-FULL.pdf"><Icon name="download" size={20} /> Baixar receita</a>
+            <a className="download-full" href={prescriptionPdf} onClick={(event) => { event.preventDefault(); void downloadPrescription() }}><Icon name="download" size={20} /> Baixar receita</a>
           </section>
         </main>
       </div>
