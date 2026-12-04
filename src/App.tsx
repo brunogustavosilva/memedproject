@@ -85,7 +85,7 @@ function App() {
 
             <div className="codes">
               <div className="code-box">
-                <div className="qr" aria-label="QR code da receita"><img src="/qr-prescricao.svg" alt="QR Code da receita" /></div>
+                <div className="qr" aria-label="QR code da receita"><img src={`${import.meta.env.BASE_URL}qr-prescricao.svg`} alt="QR Code da receita" /></div>
                 <strong>QR Code</strong>
               </div>
               <div className="code-box">
