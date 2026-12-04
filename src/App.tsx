@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from 'react'
-import { QRCodeSVG } from 'qrcode.react'
 import './App.css'
 
 const BrandMark = () => (
@@ -86,7 +85,7 @@ function App() {
 
             <div className="codes">
               <div className="code-box">
-                <div className="qr" aria-label="QR code da receita"><QRCodeSVG value="F6EBY9" size={126} /></div>
+                <div className="qr" aria-label="QR code da receita"><img src="/qr-prescricao.svg" alt="QR Code da receita" /></div>
                 <strong>QR Code</strong>
               </div>
               <div className="code-box">
