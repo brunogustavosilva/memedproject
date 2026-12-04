@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import './App.css'
+import prescriptionPdf from './assets/document/F6EBY9-FULL.pdf'
 
 const BrandMark = () => (
   <svg className="brand-svg" width="38" height="38" viewBox="0 0 38 38" role="img" aria-label="Memed">
@@ -57,7 +58,7 @@ function App() {
           </button>
           <div className="header-actions">
             <button className="outline-button" onClick={() => setDetailsOpen(true)}><Icon name="eye" size={19} /> Ver detalhes</button>
-            <button className="download-primary" onClick={() => window.print()}><Icon name="download" size={19} /> Baixar receita</button>
+            <a className="download-primary" href={prescriptionPdf} download="F6EBY9-FULL.pdf"><Icon name="download" size={19} /> Baixar receita</a>
           </div>
         </section>
 
@@ -96,7 +97,7 @@ function App() {
               </div>
             </div>
 
-            <button className="download-full" onClick={() => window.print()}><Icon name="download" size={20} /> Baixar receita</button>
+            <a className="download-full" href={prescriptionPdf} download="F6EBY9-FULL.pdf"><Icon name="download" size={20} /> Baixar receita</a>
           </section>
         </main>
       </div>
